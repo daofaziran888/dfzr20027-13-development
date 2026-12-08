@@ -1,4 +1,8 @@
 import type { EntryRow } from './types'
+import { buildScenarioRows } from '../domain/return-flow'
+
+// 车次级过秤联结验收情景：调用50袋，第一车20袋已入库；第二车过秤30、签实收26、4袋待复秤。
+const scenario = buildScenarioRows()
 
 // 防汛装备检查真实业务示例数据。
 export const SEED_ROWS: Record<string, EntryRow[]> = {
@@ -113,12 +117,19 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
     {"id": 2, "status": "待确认", "pending": true, "abnormal": false,
      "调用装备": "救生衣+应急灯", "调用数量": 50, "调用目的": "东湖街道抢险",
      "调用单位": "东湖街道办事处", "申请人": "周小军", "审批人": "", "调用日期": "2026-08-21"},
+    ...scenario.apply,
   ],
   "giveback": [
     {"id": 1, "status": "已确认", "pending": false, "abnormal": false,
      "调用编号": "AP-001", "归还数量": 480, "损耗数量": 20, "归还日期": "2026-07-01",
      "归还人": "应急办张主任", "接收人": "王强", "备注": "20条沙袋破损不可回收"},
+    ...scenario.giveback,
   ],
+  // 过秤联结归还核销的车次级集合（验收情景初始态）。
+  "weighing": scenario.weighing,
+  "receipt": scenario.receipt,
+  "reweigh": scenario.reweigh,
+  "allocation": scenario.allocation,
   "warn": [
     {"id": 1, "status": "已确认", "pending": false, "abnormal": false,
      "预警类型": "暴雨橙色预警", "预警等级": "II级/严重",

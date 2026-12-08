@@ -15,6 +15,8 @@
       </div>
     </header>
 
+    <ReturnFlowPanel v-if="moduleKey === 'giveback' || moduleKey === 'apply'" :module-key="moduleKey" />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -94,7 +96,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 import {
   createEntry,
@@ -104,6 +106,7 @@ import {
   runAction as applyAction,
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
+import ReturnFlowPanel from './ReturnFlowPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
@@ -190,5 +193,17 @@ async function reload() {
   }
 }
 
-onMounted(reload)
+// 车次级流程面板落盘后派发该事件，通用表格同步刷新（如归还车次/调用台账字段）。
+function onFlowDataChanged() {
+  void reload()
+}
+
+onMounted(() => {
+  void reload()
+  window.addEventListener('flow-data-changed', onFlowDataChanged)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('flow-data-changed', onFlowDataChanged)
+})
 </script>

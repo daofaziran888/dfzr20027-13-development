@@ -10,6 +10,10 @@ import * as patrol from './patrol'
 import * as damage from './damage'
 import * as apply from './apply'
 import * as giveback from './giveback'
+import * as weighing from './weighing'
+import * as receipt from './receipt'
+import * as reweigh from './reweigh'
+import * as allocation from './allocation'
 import * as warn from './warn'
 import * as drill from './drill'
 import * as contact from './contact'
@@ -32,6 +36,10 @@ const DOMAINS = {
   damage,
   apply,
   giveback,
+  weighing,
+  receipt,
+  reweigh,
+  allocation,
   warn,
   drill,
   contact,

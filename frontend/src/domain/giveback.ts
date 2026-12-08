@@ -4,7 +4,8 @@ export const MODULE = 'giveback'
 export const ENTITY = '归还记录'
 export const NAME = '归还登记'
 export const OPERATION_TERM = "提交确认"
-export const FIELDS = ["调用编号", "归还数量", "损耗数量", "归还日期", "归还人", "接收人", "备注"]
+// 车次级过秤联结字段：在原有归还汇总字段上扩展车次、过秤原数、签收实收与复秤核销。
+export const FIELDS = ["调用编号", "车次编号", "装备规格", "过秤联号", "过秤原数", "归还数量", "实收数量", "签收凭据号", "待复秤数量", "复秤认定损耗", "损耗数量", "已入库数量", "核销状态", "归还日期", "归还人", "接收人", "备注"]
 export const REQUIRED_FIELDS = ["调用编号", "归还数量", "归还日期"]
 export const STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
 export const ACTION_RULES: Record<string, string> = {"提交确认": "待确认", "提交归还记录": "已确认", "撤回记录": "已撤回"}
@@ -55,3 +56,6 @@ export function domainSnapshot(rows: EntryRow[]) {
     byStatus: Object.fromEntries(STATUS_ORDER.map((s) => [s, rows.filter((r) => r.status === s).length])),
   }
 }
+
+// 过秤联结归还核销的车次级流程核心（过秤联 / 签收凭据 / 复秤 / 台账回写 / 跨调用发放）。
+export * from './return-flow'
